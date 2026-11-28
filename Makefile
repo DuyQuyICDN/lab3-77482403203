@@ -3,7 +3,7 @@
 
 TOP    = mul16
 TB_TOP = tb_mul16_smoke
-RTL   := $(wildcard rtl/*.v)
+RTL   := $(wildcard rtl/*.sv)
 TB    := $(wildcard tb/*.sv)
 
 # Tham so cho lenh trace; ghi de duoc: make trace A=200 B=7 W=8
