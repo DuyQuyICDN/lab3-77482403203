@@ -21,7 +21,7 @@
 |---|---|---|
 | Reconstructed source tree | PASS | Required source files and all five logs present |
 | `make` help | PASS | Makefile parses and prints command index |
-| `make test-model` | PASS | Four Python unit tests, including deterministic vectors across W=1,2,4,8,16 |
+| `make test-model` | PASS | 4 Python unit tests, including deterministic vectors across W=1,2,4,8,16 |
 | `make trace A=13 B=11 W=4` | PASS | Product 143, model says `DUNG` |
 | `make trace A=3 B=0x8001 W=16` | PASS | Product 98307 (`0x18003`), model says `DUNG` |
 | `make logs` | PASS | 191 failing multiplications; 2 PASS runs out of 5 |
