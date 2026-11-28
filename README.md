@@ -1,113 +1,74 @@
 # Lab 3 - Nguyễn Duy Quý - 77482403203 - Bộ nhân mul16
-**Student:** `Nguyễn Duy Quý`
-**MSSV:** `77482403203`
-**Repository:** `lab3-77482403203`
-**Scope:** sửa lỗi starter, xác minh công cụ, quản trị lịch sử Git và chuẩn bị baseline cho các lab bộ nhân.
 
-> **Trạng thái kỹ thuật:** Lab 3 giữ nguyên RTL mul16 ở dạng stub. Chưa triển khai FSM/datapath; do đó smoke simulation timeout sau 0 phép nhân là kết quả dự kiến theo đề, không phải bằng chứng bộ nhân đã hoạt động.
+- **Họ và tên:** Nguyễn Duy Quý
+- **MSSV:** 77482403203
+- **Môi trường:** Ubuntu 24.04 WSL2
 
-### 1. Mục tiêu
+## 1. Mục tiêu
 
-Thực hiện vòng lặp kỹ thuật có thể truy vết:
+Thực hành sử dụng Git, Makefile, SystemVerilog và Tcl để xác định, sửa lỗi trong gói `lab3-starter` của giảng viên. Repository là cơ sở cho các lab bộ nhân tiếp theo.
 
-`Run → Observe → Diagnose → Edit with Vim → Re-run → Verify → Commit`
+## 2. Nội dung bài lab
 
-Mỗi lỗi được xử lý riêng, có commit message nêu nguyên nhân và thay đổi. Nhánh Tcl được phát triển riêng rồi merge `--no-ff`; bài tập xung đột README được lưu thành merge commit.
-
-### 2. Cấu trúc repository
-
-| Path | Responsibility |
+| Phần | Nội dung |
 |---|---|
-| `rtl/` | RTL SystemVerilog; Lab 3 chỉ chuẩn hóa khai báo cổng |
-| `tb/` | smoke testbench được cung cấp |
-| `sw/model/` | mô hình Python shift-and-add theo chu kỳ |
-| `sw/scripts/` | Tcl parser tổng hợp log |
-| `logs/` | năm log mẫu, giữ nguyên nội dung |
-| `doc/` | đặc tả gốc của mul16 |
-| `bai-tap/` | ghi chú bài tập SystemVerilog |
-| `tests/` | unit tests cho mô hình tham chiếu |
-| `scripts/` | audit repository và release gate |
-| `docs/engineering/` | history, verification report, design decisions, oral defense |
-| `sim/` | output mô phỏng sinh ra, không commit |
+| Makefile | Sửa TAB, wildcard tìm file RTL, tên chương trình mô phỏng và target clean. |
+| RTL | Sửa dấu phẩy, tên cổng, độ rộng tín hiệu và kiểu logic theo đặc tả. |
+| Tcl | Sửa glob, phép cộng, thay thế biến và biểu thức chính quy khi đọc log. |
+| Git | Lưu các bản sửa, merge nhánh sua-tcl, xử lý xung đột README giữa máy và GitHub. |
 
-### 3. Quick start
+## 3. Cấu trúc thư mục
+
+| Thư mục | Nội dung |
+|---|---|
+| `rtl/` | Mã RTL bộ nhân mul16. |
+| `tb/` | Testbench do giảng viên cung cấp. |
+| `sw/model/` | Mô hình Python dịch và cộng. |
+| `sw/scripts/` | Script Tcl tổng hợp log. |
+| `logs/` | Năm file log mẫu. |
+| `doc/` | Đặc tả bộ nhân. |
+| `bai-tap/` | Thư mục bài tập SystemVerilog. |
+| `tests/`, `scripts/` | Kiểm tra bổ sung. |
+| `docs/engineering/` | Tài liệu và ghi chú kỹ thuật. |
+
+## 4. Cách chạy và kết quả
+
+Chạy tại thư mục gốc của repository:
 
 ```bash
 make
-make verify
-make trace A=13 B=11 W=4
-make trace A=3 B=0x8001 W=16
-make logs
-```
-
-Kết quả mô hình tham chiếu cần có:
-- `13 × 11 = 143` — `DUNG`
-- `3 × 0x8001 = 0x18003` — `DUNG`
-
-Kết quả tổng hợp log mẫu:
-- Tổng phép nhân sai: `191`
-- Số lần PASS: `2/5`
-
-### 4. Toolchain
-
-Các lệnh phần cứng:
-```bash
-make check-tools
 make lint
 make sim
 make sim-icarus
-```
-
-`make sim` và `make sim-icarus` ở Lab 3 được kỳ vọng kết thúc bằng thông báo timeout sau 0 phép nhân vì RTL chưa có datapath/control logic. Không đổi kết quả này thành PASS giả.
-
-### 5. Git workflow
-
-```bash
-git log --oneline --graph --decorate
-git branch --all
-git tag --list
+make trace
+make logs
+make clean
 git status
 ```
 
-- 12 commit sửa lỗi riêng theo thứ tự đề.
-- Nhánh `sua-tcl` có 4 commit sửa Tcl và được merge `--no-ff`.
-- Có commit remote-side, local-side và merge resolution cho bài tập README conflict.
-- Tag `moc-lab3` chỉ được tạo sau khi chạy release gate thành công trên máy có đủ Verilator và Icarus.
+Kết quả kiểm tra trên WSL ngày 28/11/2026:
 
-### 6. Release gate
+| Lệnh | Kết quả |
+|---|---|
+| `make` | Hiển thị danh sách lệnh. |
+| `make lint` | Không có lỗi; có cảnh báo tín hiệu chưa sử dụng. |
+| `make sim` | Timeout sau 0 phép nhân, đúng dự kiến Lab 3. |
+| `make sim-icarus` | Timeout sau 0 phép nhân, đúng dự kiến Lab 3. |
+| `make trace` | 13 × 11 = 143, DUNG. |
+| `make logs` | Tổng số phép nhân sai: 191; số lần PASS: 2/5. |
+| `make clean` | Xóa thư mục sim. |
+| `git status` | Working tree clean tại thời điểm nghiệm thu. |
 
-Sau khi xác minh bằng toolchain Linux/WSL của bạn, chạy:
+Kiểm tra bổ sung: `make verify` (4/4 unit test Python đạt).
 
-```bash
-bash scripts/finalize_release.sh
-```
+**Lưu ý:** RTL hiện là stub, chưa có FSM và datapath. Timeout là kết quả mong đợi của bài Lab 3. Số liệu 191 và 2/5 được tổng hợp từ log mẫu, không phải kết quả chức năng của RTL hiện tại.
 
-Script sẽ từ chối tạo tag nếu thiếu công cụ, lint có `%Error`, smoke test không có kết quả timeout mong đợi, trace/log sai, repository dirty hoặc còn artifact được track.
+## 5. Phiên bản nghiệm thu
 
-### 7. Trước khi public repository
+- Tag: [moc-lab3](https://github.com/DuyQuyICDN/lab3-77482403203/tree/moc-lab3)
+- Commit nghiệm thu: `1c1a23f`
+- Đã kiểm tra lại từ bản clone GitHub trước khi tạo tag.
 
-1. Thay `<Họ tên>` và `77482403203` trong README.
-2. Cấu hình Git identity cá nhân:
-   ```bash
-   git config user.name "Your Name"
-   git config user.email "your-verified-email"
-   ```
-3. Tạo repository GitHub rỗng tên `lab3-77482403203`.
-4. Thêm remote và push:
-   ```bash
-   git remote add origin git@github.com:<GitHub-username>/lab3-77482403203.git
-   git push -u origin main
-   ```
-5. Sau khi release gate tạo tag:
-   ```bash
-   git push origin moc-lab3
-   ```
+## 6. Nguồn và quá trình thực hiện
 
-**Lưu ý:** lịch sử Git trong gói bàn giao được tạo bằng identity trung tính `Lab 3 Engineering Workflow <lab3@localhost>` để không tự ý giả định email GitHub của sinh viên. Có thể chuẩn hóa author metadata trước khi public nếu giảng viên yêu cầu commit gắn với tài khoản cá nhân.
-
-## Nguon goc va pham vi kiem thu
-
-- Lich su 20 commit ban dau duoc tao voi ho tro AI.
-- Xung dot README ban dau duoc tai hien bang remote cuc bo.
-- Kiem thu truc tiep tren Ubuntu 24.04 WSL2 ngay 28/11/2026.
-- RTL van la stub theo pham vi Lab 3.
+Bài lab dựa trên gói starter và đặc tả của giảng viên. 20 commit ban đầu được chuẩn bị với sự hỗ trợ của AI, bao gồm bài tập xung đột qua remote cục bộ. Sinh viên trực tiếp thực hiện kiểm thử trên WSL, đưa repository lên GitHub, xử lý xung đột README thực tế và tạo tag nghiệm thu.
