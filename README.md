@@ -1,7 +1,4 @@
 # Lab 3 - Nguyễn Duy Quý - 77482403203 - Bộ nhân mul16
-
-## Lab 3 — Engineering Workflow: Vim, Git, Makefile, Tcl
-
 **Student:** `Nguyễn Duy Quý`
 **MSSV:** `77482403203`
 **Repository:** `lab3-77482403203`
