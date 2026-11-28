@@ -51,6 +51,8 @@ def main():
             "product p is 2W bits")
     require(re.search(r"\b(reset|prod)\b", rtl) is None,
             "legacy port names reset/prod are absent")
+    require(re.search(r"\b(wire|reg)\b", rtl) is None,
+            "all RTL ports use logic as required by the specification")
 
     tcl = read("sw/scripts/tong_hop_log.tcl")
     require("$thu_muc/*.log" in tcl, "Tcl parser searches .log files")

@@ -9,17 +9,17 @@
 module mul16 #(
     parameter int W = 16
 ) (
-    input  logic            clk,
-    input  logic            rst,
+    input  logic             clk,
+    input  logic             rst,
     // phia yeu cau
-    input  logic            req_valid,
+    input  logic             req_valid,
     output logic             req_ready,
-    input  logic  [W-1:0]   a,
-    input  logic  [W-1:0]   b,
+    input  logic [W-1:0]     a,
+    input  logic [W-1:0]     b,
     // phia ket qua
     output logic             resp_valid,
-    input  logic            resp_ready,
-    output logic   [2*W-1:0] p
+    input  logic             resp_ready,
+    output logic [2*W-1:0]   p
 );
     // TODO (lab bo nhan): kieu enum cho 3 trang thai, bien state va state_next
 
@@ -29,5 +29,5 @@ module mul16 #(
     // ===== TAM THOI: gan hang so de bien dich duoc. Xoa o lab bo nhan. =====
     assign req_ready  = 1'b0;
     assign resp_valid = 1'b0;
-    assign p       = '0;
+    assign p          = '0;
 endmodule
