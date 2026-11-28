@@ -1,4 +1,4 @@
-# Bộ nhân mul16 – <Họ tên>, <MSSV>
+# Lab 3 - <Ho ten> - <MSSV> (sua tren GitHub)
 
 Repo `lab3-<MSSV>`: Lab 3, sau đó dùng tiếp cho các lab bộ nhân. Đặc tả: `doc/dac-ta.md`.
 
