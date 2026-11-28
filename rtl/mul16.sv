@@ -10,7 +10,7 @@ module mul16 #(
     parameter int W = 16
 ) (
     input  wire            clk,
-    input  wire            reset,
+    input  wire            rst,
     // phia yeu cau
     input  wire            req_valid,
     output reg             req_ready,
@@ -19,7 +19,7 @@ module mul16 #(
     // phia ket qua
     output reg             resp_valid,
     input  wire            resp_ready,
-    output reg   [W-1:0]   prod
+    output reg   [W-1:0]   p
 );
     // TODO (lab bo nhan): kieu enum cho 3 trang thai, bien state va state_next
 
@@ -29,5 +29,5 @@ module mul16 #(
     // ===== TAM THOI: gan hang so de bien dich duoc. Xoa o lab bo nhan. =====
     assign req_ready  = 1'b0;
     assign resp_valid = 1'b0;
-    assign prod       = '0;
+    assign p       = '0;
 endmodule
