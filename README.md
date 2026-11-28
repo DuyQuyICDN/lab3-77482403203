@@ -1,10 +1,10 @@
-# Lab 3 - <Ho ten> - <MSSV> - repo bo nhan
+# Lab 3 - Nguyễn Duy Quý - 77482403203 - repo bo nhan
 
 ## Lab 3 — Engineering Workflow: Vim, Git, Makefile, Tcl
 
-**Student:** `<Họ tên cần điền>`  
-**MSSV:** `<MSSV cần điền>`  
-**Repository:** `lab3-<MSSV>`  
+**Student:** `Nguyễn Duy Quý`
+**MSSV:** `77482403203`
+**Repository:** `lab3-77482403203`
 **Scope:** sửa lỗi starter, xác minh công cụ, quản trị lịch sử Git và chuẩn bị baseline cho các lab bộ nhân.
 
 > **Trạng thái kỹ thuật:** Lab 3 giữ nguyên RTL mul16 ở dạng stub. Chưa triển khai FSM/datapath; do đó smoke simulation timeout sau 0 phép nhân là kết quả dự kiến theo đề, không phải bằng chứng bộ nhân đã hoạt động.
@@ -89,16 +89,16 @@ Script sẽ từ chối tạo tag nếu thiếu công cụ, lint có `%Error`, s
 
 ### 7. Trước khi public repository
 
-1. Thay `<Họ tên>` và `<MSSV>` trong README.
+1. Thay `<Họ tên>` và `77482403203` trong README.
 2. Cấu hình Git identity cá nhân:
    ```bash
    git config user.name "Your Name"
    git config user.email "your-verified-email"
    ```
-3. Tạo repository GitHub rỗng tên `lab3-<MSSV>`.
+3. Tạo repository GitHub rỗng tên `lab3-77482403203`.
 4. Thêm remote và push:
    ```bash
-   git remote add origin git@github.com:<GitHub-username>/lab3-<MSSV>.git
+   git remote add origin git@github.com:<GitHub-username>/lab3-77482403203.git
    git push -u origin main
    ```
 5. Sau khi release gate tạo tag:
@@ -107,3 +107,10 @@ Script sẽ từ chối tạo tag nếu thiếu công cụ, lint có `%Error`, s
    ```
 
 **Lưu ý:** lịch sử Git trong gói bàn giao được tạo bằng identity trung tính `Lab 3 Engineering Workflow <lab3@localhost>` để không tự ý giả định email GitHub của sinh viên. Có thể chuẩn hóa author metadata trước khi public nếu giảng viên yêu cầu commit gắn với tài khoản cá nhân.
+
+## Nguon goc va pham vi kiem thu
+
+- Lich su 20 commit ban dau duoc tao voi ho tro AI.
+- Xung dot README ban dau duoc tai hien bang remote cuc bo.
+- Kiem thu truc tiep tren Ubuntu 24.04 WSL2 ngay 28/11/2026.
+- RTL van la stub theo pham vi Lab 3.

@@ -68,3 +68,26 @@ So lan PASS: 2/5
 **NOT RELEASED**
 
 The source/data/Git checks pass, but the HDL toolchain gates remain unverified in this sandbox. The repository includes `scripts/finalize_release.sh`; it refuses to create `moc-lab3` until all required tool checks pass on the target host and the working tree is clean.
+
+## Actual WSL Verification - 2026-11-28
+
+| Check | Observed result |
+|---|---|
+| Platform | Ubuntu 24.04 WSL2 |
+| Verilator | 5.055 development |
+| Icarus Verilog | 14.0 development |
+| Python | 3.12.3 |
+| Repository audit | PASS |
+| Python unit tests | 4/4 PASS |
+| Verilator lint | No errors; unused-signal warnings |
+| Verilator simulation | Expected timeout |
+| Icarus simulation | Expected timeout |
+| Python trace 13 x 11 | 143 |
+| Python trace 3 x 0x8001 | 98307 |
+| Supplied log aggregation | 191 errors; 2/5 PASS |
+| Git working tree | Clean |
+| Git integrity | No corruption reported |
+| Tracked simulation artifacts | None |
+
+The RTL multiplier remains a stub.
+The expected timeout does not establish functional correctness.
