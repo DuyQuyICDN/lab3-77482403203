@@ -9,17 +9,17 @@
 module mul16 #(
     parameter int W = 16
 ) (
-    input  wire            clk,
-    input  wire            rst,
+    input  logic            clk,
+    input  logic            rst,
     // phia yeu cau
-    input  wire            req_valid,
-    output reg             req_ready,
-    input  wire  [W-1:0]   a,
-    input  wire  [W-1:0]   b,
+    input  logic            req_valid,
+    output logic             req_ready,
+    input  logic  [W-1:0]   a,
+    input  logic  [W-1:0]   b,
     // phia ket qua
-    output reg             resp_valid,
-    input  wire            resp_ready,
-    output reg   [2*W-1:0] p
+    output logic             resp_valid,
+    input  logic            resp_ready,
+    output logic   [2*W-1:0] p
 );
     // TODO (lab bo nhan): kieu enum cho 3 trang thai, bien state va state_next
 
