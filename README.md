@@ -1,5 +1,4 @@
-# Lab 3 - Nguyễn Duy Quý - 77482403203 - repo bo nhan
-
+# Lab 3 - Bộ nhân mul16
 **Student:** `Nguyễn Duy Quý`
 **MSSV:** `77482403203`
 **Repository:** `lab3-77482403203`
