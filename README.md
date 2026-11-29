@@ -71,4 +71,4 @@ Kiểm tra bổ sung: `make verify` (4/4 unit test Python đạt).
 
 ## 6. Nguồn và quá trình thực hiện
 
-Bài lab dựa trên gói starter và đặc tả của giảng viên. 20 commit ban đầu được chuẩn bị với sự hỗ trợ của AI, bao gồm bài tập xung đột qua remote cục bộ. Sinh viên trực tiếp thực hiện kiểm thử trên WSL, đưa repository lên GitHub, xử lý xung đột README thực tế và tạo tag nghiệm thu.
+Bài lab dựa trên gói starter và đặc tả của giảng viên. Sinh viên trực tiếp thực hiện kiểm thử trên WSL, đưa repository lên GitHub, xử lý xung đột README thực tế và tạo tag nghiệm thu.
