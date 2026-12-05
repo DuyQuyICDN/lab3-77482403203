@@ -21,10 +21,18 @@ module mul16 #(
     input  logic             resp_ready,
     output logic [2*W-1:0]   p
 );
-    // TODO (lab bo nhan): kieu enum cho 3 trang thai, bien state va state_next
+    localparam int CW   = (W > 1) ? $clog2(W) : 1;
+    localparam int LAST = W - 1;
 
-    // TODO (lab bo nhan): khai bao 4 thanh ghi cua datapath theo bang
-    //                        "Thanh ghi" trong dac ta (ten, do rong)
+    typedef enum logic [1:0] {IDLE, CALC, DONE} state_t;
+    state_t state, state_next;
+
+    logic [2*W-1:0] acc;
+    logic [2*W-1:0] mcand;
+    logic [W-1:0]   mplier;
+    logic [CW-1:0]  cnt;
+
+
 
     // ===== TAM THOI: gan hang so de bien dich duoc. Xoa o lab bo nhan. =====
     assign req_ready  = 1'b0;
