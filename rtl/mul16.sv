@@ -34,7 +34,39 @@ module mul16 #(
 
 
 
-    // ===== TAM THOI: gan hang so de bien dich duoc. Xoa o lab bo nhan. =====
+        // Thanh ghi trang thai
+    always_ff @(posedge clk) begin
+        if (rst)
+            state <= IDLE;
+        else
+            state <= state_next;
+    end
+
+    // Logic chuyen trang thai
+    always_comb begin
+        state_next = state;
+
+        case (state)
+            IDLE: begin
+                if (req_valid)
+                    state_next = CALC;
+            end
+
+            CALC: begin
+                if (cnt == LAST[CW-1:0])
+                    state_next = DONE;
+            end
+
+            DONE: begin
+                if (resp_ready)
+                    state_next = IDLE;
+            end
+
+            default: state_next = IDLE;
+        endcase
+    end
+
+// ===== TAM THOI: gan hang so de bien dich duoc. Xoa o lab bo nhan. =====
     assign req_ready  = 1'b0;
     assign resp_valid = 1'b0;
     assign p          = '0;
