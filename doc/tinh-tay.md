@@ -14,3 +14,13 @@ Vi mcand dich trai sau moi chu ky CALC. Den cnt = 3,
 mcand = 0110 1000, can 8 bit de bieu dien day du.
 
 cnt chay tu 0 den 3 can 2 bit. Voi W = 16 can 4 bit.
+
+## Doi chieu dang song 3 x 0x8001, W = 16
+
+- Canh len nhan yeu cau (req_valid = req_ready = 1): 925 ns
+- Canh len lam resp_valid len 1: 1090 ns
+- So canh clock giua hai thoi diem tren: 16
+- Canh len nhan yeu cau ke tiep (phep nhan thu 7): 1105 ns
+- acc khi cnt = 0, cnt = 1, cnt = 15: 0x00000000 0x00000003 0x00000003
+- p khi resp_valid = 1: 0x00018003
+- Khop voi make trace tung chu ky? co
